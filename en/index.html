@@ -110,6 +110,18 @@ h1{font-family:"Radlush",sans-serif;font-weight:800}
 .animais{pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin:8px 0 6px}
 .animais img{flex:var(--w) 1 0;min-width:0;max-width:calc(var(--w) * .36px);height:auto}
 @media (max-width:699px){.animais{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;justify-items:center;align-items:end;gap:12px 8px}.animais img{flex:none;width:min(calc(var(--w) * .086vw),calc(var(--w) * .33px));max-width:none}}
+/* celular e tablet: subtítulo abaixo do título, idioma e Instagram no alto à direita */
+@media (max-width:1149px){
+  header{display:grid;grid-template-columns:1fr auto;grid-template-areas:"titulo acoes" "sub sub";align-items:center;gap:10px 16px;margin-bottom:12px}
+  header h1{grid-area:titulo}
+  header p{grid-area:sub}
+  .acoes{grid-area:acoes;justify-self:end}
+}
+/* no celular os botões não cabem ao lado do título: ficam na linha de cima */
+@media (max-width:599px){
+  header{grid-template-columns:1fr;grid-template-areas:"acoes" "titulo" "sub"}
+  .acoes{margin-bottom:10px}
+}
 </style>
 </head>
 <body>
