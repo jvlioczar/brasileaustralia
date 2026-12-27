@@ -55,7 +55,7 @@ EN = {
     "G'day, Julio!": ("G'day, Julio!", "Content by a Brazilian living in Brisbane, in Portuguese", None),
 }
 
-CARD = re.compile(r'<a class="card" href="([^"]+)">(<img [^>]+>)<strong>([^<]+)</strong><small>([^<]+)</small></a>')
+CARD = re.compile(r'<a class="card" target="_blank" rel="noopener" href="([^"]+)">(<img [^>]+>)<strong>([^<]+)</strong><small>([^<]+)</small></a>')
 
 
 def esc(t):
@@ -139,7 +139,7 @@ def ingles(pagina):
     def card(m):
         url, img, nome, _ = m.groups()
         novo, texto, link = EN[H.unescape(nome)]
-        return (f'<a class="card" href="{link or url}">{img}<strong>{H.escape(novo, quote=False)}</strong>'
+        return (f'<a class="card" target="_blank" rel="noopener" href="{link or url}">{img}<strong>{H.escape(novo, quote=False)}</strong>'
                 f"<small>{H.escape(texto, quote=False)}</small></a>")
 
     pagina = CARD.sub(card, pagina)
