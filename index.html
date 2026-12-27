@@ -107,6 +107,9 @@ h1{font-family:"Radlush",sans-serif;font-weight:800}
 .idioma{display:flex;border:1px solid rgba(243,239,224,.4);border-radius:99px;padding:3px;font-family:"Radlush",sans-serif;font-weight:700;font-size:14px}
 .idioma a{display:flex;align-items:center;padding:4px 11px 0;border-radius:99px;color:var(--claro);text-decoration:none}
 .idioma a[aria-current]{background:var(--ouro);color:var(--tinta)}
+.animais{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.animais img{flex:var(--w) 1 0;min-width:0;max-width:calc(var(--w) * .2px);height:auto;opacity:.9}
+@media (max-width:699px){.animais{flex-wrap:wrap;justify-content:space-around;gap:12px 8px}.animais img{flex:0 0 calc(20% - 8px);max-width:calc(20% - 8px)}}
 </style>
 </head>
 <body>
@@ -141,6 +144,8 @@ h1{font-family:"Radlush",sans-serif;font-weight:800}
       <li><a class="card" target="_blank" rel="noopener" href="https://instagram.com/gdayjulio"><img src="assets/logos/gdayjulio.svg" alt="" width="92" height="92"><strong>G'day, Julio!</strong><small>Perfil de conteúdo de um brasileiro em Brisbane</small></a></li>
     </ul>
   </main>
+
+  <div class="animais" aria-hidden="true"><img src="assets/animais/arara.svg" alt="" width="276" height="265" style="--w:276"><img src="assets/animais/canguru.svg" alt="" width="393" height="250" style="--w:393"><img src="assets/animais/tucano.svg" alt="" width="313" height="220" style="--w:313"><img src="assets/animais/coala.svg" alt="" width="266" height="184" style="--w:266"><img src="assets/animais/onca.svg" alt="" width="350" height="175" style="--w:350"><img src="assets/animais/emu.svg" alt="" width="237" height="253" style="--w:237"><img src="assets/animais/tamandua.svg" alt="" width="358" height="148" style="--w:358"><img src="assets/animais/ornitorrinco.svg" alt="" width="350" height="119" style="--w:350"><img src="assets/animais/capivara.svg" alt="" width="272" height="178" style="--w:272"><img src="assets/animais/ibis.svg" alt="" width="325" height="225" style="--w:325"></div>
 
   <footer><span>Um projeto da <a href="https://biblioverse.org">BiblioVerse</a></span><span>Bentevi, Canguaru, The Latin Directory e Brazilians in Australia são projetos de outros autores.</span></footer>
 </div>
