@@ -12,6 +12,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 SITE = "https://brasileaustralia.biblioverse.org/"
 INSTAGRAM = "https://www.instagram.com/brasileaustralia/"
 HOJE = date.today().isoformat()
+# mostra aos sites listados que a visita veio daqui
+MARCA = "?utm_source=brasileaustralia.biblioverse.org"
 
 IDIOMAS = {
     "pt": {
@@ -63,7 +65,18 @@ def esc(t):
 
 
 def cards(pagina):
-    return [(H.unescape(n), H.unescape(d), H.unescape(u)) for u, _, n, d in CARD.findall(pagina)]
+    return [(H.unescape(n), H.unescape(d), H.unescape(u).replace(MARCA, "")) for u, _, n, d in CARD.findall(pagina)]
+
+
+def marca(pagina):
+    """Põe a origem no link de cada card (o Instagram não repassa essa informação a ninguém)."""
+    def card(m):
+        url = m.group(1)
+        if "instagram.com" in url or MARCA in url:
+            return m.group(0)
+        return m.group(0).replace(f'href="{url}"', f'href="{url}{MARCA}"')
+
+    return CARD.sub(card, pagina)
 
 
 def cabecalho(c, lista):
@@ -162,9 +175,9 @@ def grava(nome, texto):
     caminho.write_text(texto, encoding="utf-8", newline="\n")
 
 
-pt = com_cabecalho((RAIZ / "index.html").read_text(encoding="utf-8"), IDIOMAS["pt"])
+pt = com_cabecalho(marca((RAIZ / "index.html").read_text(encoding="utf-8")), IDIOMAS["pt"])
 grava("index.html", pt)
-en = com_cabecalho(ingles(pt), IDIOMAS["en"])
+en = com_cabecalho(marca(ingles(pt)), IDIOMAS["en"])
 grava("en/index.html", en)
 
 alternativas = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{u}"/>'
