@@ -1,6 +1,4 @@
 """Imagens de compartilhamento (1200x630) e ícones, com o logo do perfil e a fonte do título."""
-import base64
-import io
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -52,9 +50,7 @@ for arquivo, partes, sub in (
 for nome, lado in (("icon-512.png", 512), ("icon-192.png", 192), ("apple-touch-icon.png", 180)):
     logo.resize((lado, lado), Image.LANCZOS).save(RAIZ / nome, optimize=True)
 redondo(logo, 48).save(RAIZ / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
-buf = io.BytesIO()
-redondo(logo, 96).save(buf, "PNG", optimize=True)
-(RAIZ / "favicon.svg").write_text(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><image width="96" height="96" href="data:image/png;base64,'
-    + base64.b64encode(buf.getvalue()).decode() + '"/></svg>\n', encoding="utf-8")
+# favicon em vetor: o mesmo desenho, com o canto arredondado
+vetor = (RAIZ / "assets/logos/brasileaustralia.svg").read_text(encoding="utf-8")
+(RAIZ / "favicon.svg").write_text(vetor.replace('height="1000" fill', 'height="1000" rx="220" fill', 1), encoding="utf-8")
 print("imagens prontas")
